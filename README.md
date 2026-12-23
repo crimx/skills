@@ -26,6 +26,16 @@ It asks one high-leverage question at a time and ends with a concise record of d
 /whats-missing We should rewrite the app in Rust.
 ```
 
+#### [`brainstorm`](skills/brainstorm/SKILL.md)
+
+Explore and shape a rough idea, design problem, or draft proposal before drafting or implementation. `brainstorm` grounds itself in the workspace first, leads with weak premises and failure modes paired with concrete alternatives, and stays in design mode without moving into implementation.
+
+Once direction and constraints align, it can run parallel fresh-context review lenses (architecture, simplicity, and contradiction breaking) and closes with a compact record of the chosen direction, accepted tradeoffs, rejected alternatives, and next steps.
+
+```text
+/brainstorm how to structure plugin state synchronization across windows.
+```
+
 #### [`x-ray`](skills/x-ray/SKILL.md)
 
 Align a draft with an existing editorial style while preserving its meaning. `x-ray` resolves the most relevant style source, derives a working style profile, and examines the writing at sentence, paragraph, and full-draft level.

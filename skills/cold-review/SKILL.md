@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Run an iterative cold code-review loop with fresh reviewer subagents until a clean pass or circuit breaker stops it. Use when explicitly invoked to review code changes.
+description: Run an iterative cold code-review loop with fresh reviewer subagents until a clean pass or circuit breaker stops it.
 disable-model-invocation: true
 ---
 

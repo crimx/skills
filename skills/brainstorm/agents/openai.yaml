@@ -1,0 +1,7 @@
+interface:
+  display_name: "Brainstorm"
+  short_description: "Shape designs through critique, alternatives, and fresh-context reviews"
+  default_prompt: "Use $brainstorm to stress-test this design and explore stronger alternatives."
+
+policy:
+  allow_implicit_invocation: false

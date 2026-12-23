@@ -48,6 +48,16 @@ Refactor code after an implementation pass. `tidy` aligns behavior with business
 /tidy the implementation we just completed.
 ```
 
+#### [`cold-review`](skills/cold-review/SKILL.md)
+
+Run an iterative cold review on code changes. `cold-review` hands first-hand change context and any relevant design docs to a fresh reviewer subagent, resolves blocking findings in a focused back-and-forth with that reviewer, and repeats cold reviews until a fresh pass finds no blockers.
+
+It stops early on clean passes, oscillation, stalled progress, scope creep, or unresolved tradeoffs that need a human decision.
+
+```text
+/cold-review the changes on this branch.
+```
+
 #### [`stick`](skills/stick/SKILL.md)
 
 Turn supplied material into a compact structure that is easy to recall. `stick` starts with the target's core meaning or function, preserves its meaningful structure and distinctions, and adds one accurate memory cue when it improves retrieval.

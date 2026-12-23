@@ -1,6 +1,7 @@
 ---
 name: x-ray
 description: Rewrite drafts to conform to an explicit or discovered editorial style through sentence, paragraph, and full-draft passes while preserving meaning. Use for aligning a draft with a named style skill, style guide, reference corpus, publication, or brand.
+disable-model-invocation: true
 ---
 
 # X-Ray

@@ -1,6 +1,7 @@
 ---
 name: whats-missing
 description: Pressure-test ideas before implementation by uncovering consequential assumptions, decisions, risks, and tradeoffs. Use for evaluating a proposed direction without implementing it.
+disable-model-invocation: true
 ---
 
 # What's Missing

@@ -1,6 +1,7 @@
 ---
 name: stick
 description: Turn supplied material into a compact, retrievable memory structure. Use when explicitly invoked to make something stick.
+disable-model-invocation: true
 ---
 
 # Stick

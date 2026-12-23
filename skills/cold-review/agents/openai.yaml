@@ -1,0 +1,7 @@
+interface:
+  display_name: "Cold Review"
+  short_description: "Run iterative cold code reviews with fresh subagents"
+  default_prompt: "Use $cold-review to run an iterative cold review on the current code changes."
+
+policy:
+  allow_implicit_invocation: false

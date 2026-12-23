@@ -1,6 +1,7 @@
 ---
 name: tidy
 description: Refine implemented code around architecture, business rules, and root causes while preserving established agreements.
+disable-model-invocation: true
 ---
 
 # Tidy

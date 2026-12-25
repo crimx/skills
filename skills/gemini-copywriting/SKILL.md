@@ -15,5 +15,6 @@ Follow these rules directly while drafting or rewriting, composing natively in t
 - Avoid vague “from X to Y” formulas that name two endpoints without explaining what changes or how they are related.
 - Avoid using em dashes or extra commas merely to create pauses, dramatic rhythm, or a false sense of depth.
 - Avoid using colons merely to add emphasis between normal prose clauses. Use them when they serve a clear structural purpose, such as in labels, lists, definitions, and code.
+- Avoid using middle dots ("·") merely to string together phrases, titles, or labels as a stylistic shortcut. Use them sparingly for genuine metadata separators, and rely on clear phrasing or layout hierarchy instead.
 - Avoid empty positioning language such as "redefine", "empower", "unlock the future", or "build a new paradigm". Replace it with a specific capability, behavior, or result.
 - Avoid literal cross-language calques and unnatural collocations (such as "边界" from "boundary", "稳" from "stable/solid", or "判断很直接" from "straightforward"); choose specific, idiomatic wording native to the target language.

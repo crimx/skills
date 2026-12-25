@@ -1,0 +1,7 @@
+interface:
+  display_name: "Visual Explainer"
+  short_description: "Balance information density and clarity in diagrams and visuals"
+  default_prompt: "Use $visual-explainer to design or refine this diagram around one clear theme."
+
+policy:
+  allow_implicit_invocation: true

@@ -17,4 +17,5 @@ When writing or editing user-facing prose:
 - Avoid vague “from X to Y” formulas that name two endpoints without explaining what changes or how they are related.
 - Avoid using em dashes or extra commas merely to create pauses, dramatic rhythm, or a false sense of depth.
 - Avoid using colons merely to add emphasis between normal prose clauses. Use them when they serve a clear structural purpose, such as in labels, lists, definitions, and code.
+- Avoid using middle dots ("·") merely to string together phrases, titles, or labels as a stylistic shortcut. Use them sparingly for genuine metadata separators, and rely on clear phrasing or layout hierarchy instead.
 - Avoid inventing objections or misunderstandings merely to refute them. State the relevant conditions and practical consequences directly.

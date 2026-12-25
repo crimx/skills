@@ -98,6 +98,12 @@ Write concise, poetic copy for product launches and brand reveals. `product-laun
 
 It applies automatically to product launch narratives and composes with the general `copywriting` guidelines.
 
+#### [`visual-explainer`](skills/visual-explainer/SKILL.md)
+
+Balance information density and visual clarity in diagrams, product illustrations, and visual UI sections. `visual-explainer` anchors each figure to one clear theme, expresses concepts through concrete forms and real artifacts rather than text-filled boxes, keeps concreteness even across peer elements, and trims redundancy without stripping visual craft.
+
+It applies automatically when designing, refining, or reviewing explanatory visuals.
+
 ## License
 
 [MIT](LICENSE)

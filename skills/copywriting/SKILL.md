@@ -17,7 +17,7 @@ Open with why the subject matters to the reader and what they can understand or 
 - Give each paragraph a clear job and advance the idea instead of circling it.
 - Keep sentences concise without piling up concepts or straining for quotable lines. Preserve useful sentence-length and rhythm variation; do not make every line sound like a slogan.
 - Remove throat-clearing, repeated introductions, redundant summaries, repeated signposting, and conclusions that merely restate the preceding copy.
-- Keep internal rationale, strategy labels, production notes, layout intent, and commentary about the writing process out of final copy. State the content directly instead of announcing or reviewing what the text will say, is saying, or has said.
+- Keep internal rationale, strategy labels, production notes, layout intent, and writer-process framing ("In this post we break down...", "This section walks through...") out of final copy. State the content directly instead of narrating what the writer plans to say, is saying, or has said.
 
 ## Prefer Concrete Language
 
@@ -46,6 +46,13 @@ Apply these strategies to the relevant passages when they suit the reader's need
 ### Product Copy
 
 State the section's promise in the headline. In the supporting copy, connect the user-visible result to the product capability that produces it, and explain the mechanism at the level needed to make the claim credible.
+
+### Page Subtitles and Leads
+
+- Use one complete, natural sentence to set the reader's expectation for the entire page, reflecting the brand's actual stance rather than feigning neutrality.
+- Stay at the page's level: do not pull one narrow angle or mechanism from the body into the subtitle, and do not enumerate items that belong in tables or sections below.
+- Direct expectation-setting phrasing (such as "See how X stands out from mainstream options and how they differ in practice.") is standard and preferred over abstract slogans or verbless fragments.
+- Avoid writer-action framing ("This page compares and breaks down...") and chatty conversational openers ("Here you can learn...").
 
 ### Narrative and Scene Writing
 

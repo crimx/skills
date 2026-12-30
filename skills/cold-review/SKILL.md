@@ -1,62 +1,57 @@
 ---
 name: cold-review
-description: Run an iterative cold code-review loop with fresh reviewer subagents until a clean pass or circuit breaker stops it.
+description: Run an iterative cold code-review loop with fresh reviewer subagents until a clean pass or stopping condition.
 disable-model-invocation: true
 ---
 
 # Cold Review
 
-Review code changes through an outer loop of fresh, isolated reviewer subagents and an inner loop that resolves blocking findings before re-reviewing cold. Stop once a fresh reviewer finds no blocking issues, or a circuit breaker triggers.
+Stress-test code changes with fresh, isolated reviewer subagents until a clean cold pass is reached or the loop should stop.
 
 This skill reviews code changes only. Do not use it to review standalone design documents, plans, or prose.
 
-## Prepare the Cold Brief
+## The Cold Brief
 
-Determine the change scope from the user's request or repository state (such as uncommitted changes, untracked files, or the current branch diff against its base). Run the deterministic checks relevant to the change (tests, typecheck, lint, build) and record their actual results.
+Establish the change scope from the user's request or repository state (uncommitted changes, untracked files, or branch diff against its base) and run the relevant deterministic checks (tests, typecheck, lint, build) to record real results.
 
-Assemble a cold brief with first-hand facts only:
+Give each fresh reviewer first-hand facts only:
 
 - **Scope:** exact git range, changed and untracked files, or diff
-- **Reference docs:** file paths to any relevant design doc, spec, or plan so the reviewer reads them directly
-- **User constraints:** verbatim user requirements or explicit constraints from the conversation only when not already in a reference doc
+- **Reference docs:** file paths to relevant design docs, specs, or plans so the reviewer reads them directly
+- **User constraints:** verbatim user requirements or explicit constraints not already in a reference doc
 - **Verification:** which checks ran and what passed or failed
 
 Omit your implementation reasoning, trial-and-error history, self-justifications, paraphrased tradeoffs, and transcripts from earlier reviewers.
 
-## Outer Loop (Cold Review)
+## Reading Review Feedback
 
-Run at most **5** cold-review rounds unless the user specifies another limit.
+A cold reviewer brings fresh eyes without sunk-cost bias, not final authority. It inspects locally with narrower context; you retain ownership of the broader architecture, product intent, and scope.
 
-1. Start a fresh subagent with no parent conversation history using the Reviewer Instructions below and the current cold brief.
-2. Wait for its verdict.
-3. If the initial verdict is `PASS` (zero blocking findings), close the subagent, apply any clearly worthwhile in-scope non-blocking fixes (and re-run checks), and finish; start another cold-review round only if those edits are substantive.
-4. Otherwise, enter the Inner Loop with that same subagent.
-5. Once the Inner Loop reaches `PASS`, close the subagent. If any substantive code changed during that round, start the next cold-review round with a new subagent and refreshed cold brief. Otherwise (all blockers were resolved by evidence, with at most minor non-blocking cleanups), finish.
+- **Keep the macro view.** Verify every finding against the actual codebase, tests, and requirements before acting, and weigh it against the overall design and user goal. Do not get pulled into tunneling on local edge cases at the expense of clarity, proportion, or scope.
+- **Fix causes at their source.** When a finding is real, trace why the flaw can happen (ownership, state model, invariant, or contract) and resolve the root cause. Avoid stacking local guards, special cases, or compensating patches merely to appease a reviewer.
+- **Pause when fixes grow complex.** If resolving a finding starts adding layers, flags, or convoluted workarounds, stop and invert the question: are you solving or optimizing a problem that does not belong here, or is there a simpler design under which the problem stops existing altogether? When eliminating it requires revisiting an agreed design or widening scope, surface that to the user instead of patching around it.
+- **Verify and rebut with evidence.** Avoid performative agreement. When a finding rests on a false premise or misunderstanding, rebut it concisely with verifiable facts (file and line, call path, check output, spec excerpt, or verbatim constraint). If later cold reviewers keep tripping over the same non-obvious invariant, encode it in code, types, tests, or a brief comment rather than arguing it again.
+- **Use judgment on non-blocking notes.** Verify them like any other signal: apply clear, small, in-scope improvements directly, ignore noise or pure preferences, and hold back only genuine tradeoffs or out-of-scope follow-ups that actually call for a human decision.
 
-## Inner Loop (Warm Resolution)
+## Review Loop
 
-Stay with the current reviewer subagent for at most **3** follow-up turns.
+Alternate between fresh **cold** passes and focused **warm** resolution with the current reviewer (default guardrails: at most **5** cold rounds and **3** warm follow-up turns per reviewer, unless the user specifies otherwise):
 
-1. Verify every blocking finding against the actual codebase, tests, and requirements before acting. Do not use performative agreement.
-   - **Valid finding:** fix the root cause within scope without distorting settled contracts, then re-run relevant deterministic checks.
-   - **False premise or misunderstanding:** prepare a concise rebuttal backed by verifiable evidence (file and line, call path, check output, reference doc excerpt, or verbatim user instruction).
-   - **Ambiguous requirement, product tradeoff, or design-doc contradiction:** stop the loop and ask the user.
-2. Use judgment on non-blocking notes after verifying them: apply clear, in-scope fixes directly, ignore noise, and leave only real tradeoffs or out-of-scope follow-ups for the final report. Do not spend inner-loop turns debating non-blocking notes.
-3. Reply to the same reviewer subagent with a per-item resolution map (what changed and check results, or the evidence for rebuttal) and ask it to inspect the updated files or diff directly.
-4. Repeat until this reviewer returns `PASS`.
+- **Cold pass:** Start a fresh subagent with no parent conversation history, passing the Reviewer Instructions and the current cold brief.
+- **On `PASS`:** Close the subagent. Apply any clearly worthwhile in-scope non-blocking fixes you choose to take (re-running checks) and finish; run another cold pass only if those edits turn out to be substantive.
+- **On `BLOCKED` (warm resolution):** Stay with the same reviewer to resolve its blocking findings. Apply fixes (including any worthwhile in-scope non-blocking cleanups), re-run relevant deterministic checks, or prepare evidence-based rebuttals, then reply with a per-item resolution map asking it to inspect the updated diff or evidence directly. Do not spend warm turns debating non-blocking notes.
+- **Re-review cold:** Once the current reviewer returns `PASS`, close it. If substantive code changed during that round, refresh the cold brief and start a new cold pass with a fresh subagent; otherwise finish.
 
-## Convergence and Circuit Breakers
+## When to Stop
 
-Stop immediately, close the active subagent, and report unresolved items to the user when any of these occur:
+Stop immediately, close the active subagent, and bring the situation to the user whenever continuing would waste effort or cross a decision boundary:
 
-- **Unresolved disagreement:** the current reviewer still reports blockers after 3 inner follow-up turns.
-- **Oscillation:** a fresh reviewer asks to revert or ping-pong across a change made in an earlier round.
-- **Stalled progress:** by round 3 or later, blocking findings are not shrinking or the same root issue keeps resurfacing elsewhere.
-- **Decision conflict:** resolving a blocker requires an unsettled product or architecture decision, or contradicts a reference design doc.
-- **Scope creep:** fixing a blocker requires modifying unrelated modules or contracts well outside the current task.
-- **Round limit:** 5 cold-review rounds finish without a clean pass.
-
-If a later cold reviewer flags a non-obvious invariant that only passed earlier after verbal explanation, encode that invariant in code, types, tests, or a brief comment rather than arguing it again.
+- **Unresolved disagreement:** blocking findings remain after the warm follow-up limit.
+- **Oscillation:** a fresh reviewer asks to revert or ping-pong across an earlier round's change.
+- **Stalled progress:** blocking findings stop shrinking or the same underlying flaw keeps resurfacing.
+- **Decision or spec conflict:** a sound fix requires an unsettled product or architecture choice, or contradicts a reference doc.
+- **Scope or complexity spiral:** resolving the issue cleanly requires altering unrelated modules or contracts outside the task, or fixes keep compounding complexity instead of simplifying the design.
+- **Round limit:** cold rounds finish without a clean pass.
 
 ## Reviewer Instructions
 
@@ -87,17 +82,17 @@ Pass these instructions (together with the cold brief) to every newly spawned re
 >
 > **Output format**
 > - `Verdict`: `PASS` or `BLOCKED`
-> - `Blocking`: `None` when `PASS`, otherwise numbered items (`B1`, `B2`, ...) each with `file:line`, verified defect and trigger path, why it blocks, and fix direction
+> - `Blocking`: `None` when `PASS`, otherwise numbered items (`B1`, `B2`, ...) each with `file:line`, verified defect and trigger path, why it blocks, and root cause or fix direction
 > - `Non-blocking`: optional brief high-signal notes only (never affects `Verdict`)
 >
 > **Follow-up turns**
-> Inspect the actual updated files or diff yourself before accepting a fix. Evaluate rebuttals strictly on verifiable evidence, and do not downgrade a real blocker merely because the author pushes back confidently.
+> Inspect the actual updated files or diff yourself before accepting a fix. Judge fixes, design simplifications, and rebuttals strictly on verifiable evidence, and do not downgrade a real blocker merely because the author pushes back confidently.
 
 ## Final Report
 
 When the loop ends, report concisely:
 
-- final status (`clean pass` or which circuit breaker stopped the loop) and cold-review rounds run
+- final status (`clean pass` or why the loop stopped) and cold rounds run
 - key fixes applied and latest verification results
 - unresolved blockers or decision conflicts needing user input (if any)
-- deferred non-blocking notes that need human judgment or belong in a separate follow-up (if any)
+- deferred non-blocking follow-ups left for a separate pass or human call (if any)

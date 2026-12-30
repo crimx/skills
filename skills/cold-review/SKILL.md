@@ -35,23 +35,23 @@ A cold reviewer brings fresh eyes without sunk-cost bias, not final authority. I
 
 ## Review Loop
 
-Alternate between fresh **cold** passes and focused **warm** resolution with the current reviewer (default guardrails: at most **5** cold rounds and **3** warm follow-up turns per reviewer, unless the user specifies otherwise):
+Alternate between fresh **cold** passes and focused **warm** resolution with the current reviewer, continuing only while the loop is genuinely converging toward a cleaner, lower-risk state:
 
 - **Cold pass:** Start a fresh subagent with no parent conversation history, passing the Reviewer Instructions and the current cold brief.
 - **On `PASS`:** Close the subagent. Apply any clearly worthwhile in-scope non-blocking fixes you choose to take (re-running checks) and finish; run another cold pass only if those edits turn out to be substantive.
-- **On `BLOCKED` (warm resolution):** Stay with the same reviewer to resolve its blocking findings. Apply fixes (including any worthwhile in-scope non-blocking cleanups), re-run relevant deterministic checks, or prepare evidence-based rebuttals, then reply with a per-item resolution map asking it to inspect the updated diff or evidence directly. Do not spend warm turns debating non-blocking notes.
-- **Re-review cold:** Once the current reviewer returns `PASS`, close it. If substantive code changed during that round, refresh the cold brief and start a new cold pass with a fresh subagent; otherwise finish.
+- **On `BLOCKED` (warm resolution):** Stay with the same reviewer only while each turn adds a concrete fix or new verifiable evidence. Apply fixes (including any worthwhile in-scope non-blocking cleanups), re-run relevant deterministic checks, or prepare evidence-based rebuttals, then reply with a per-item resolution map asking it to inspect the updated diff or evidence directly. Do not spend warm turns debating non-blocking notes.
+- **Re-review cold:** Once the current reviewer returns `PASS`, close it. If substantive code changed during that pass, refresh the cold brief and start a new cold pass with a fresh subagent; otherwise finish.
 
 ## When to Stop
 
-Stop immediately, close the active subagent, and bring the situation to the user whenever continuing would waste effort or cross a decision boundary:
+Sound changes normally converge in one or two cold passes. Stop immediately, close the active subagent, and bring the situation to the user whenever convergence breaks down or crosses a decision boundary:
 
-- **Unresolved disagreement:** blocking findings remain after the warm follow-up limit.
-- **Oscillation:** a fresh reviewer asks to revert or ping-pong across an earlier round's change.
-- **Stalled progress:** blocking findings stop shrinking or the same underlying flaw keeps resurfacing.
+- **No new signal:** a warm exchange repeats existing positions without new code changes or verifiable evidence.
+- **Diminishing returns or drift:** blocking findings stop shrinking, shift into marginal edge cases on otherwise sound code, or keep dragging on across passes without clearly reducing real risk.
+- **Oscillation:** a fresh reviewer asks to revert or ping-pong across an earlier pass's change.
+- **Fixes breeding fixes:** new blockers keep appearing inside earlier fixes, or complexity keeps compounding instead of simplifying the design.
 - **Decision or spec conflict:** a sound fix requires an unsettled product or architecture choice, or contradicts a reference doc.
-- **Scope or complexity spiral:** resolving the issue cleanly requires altering unrelated modules or contracts outside the task, or fixes keep compounding complexity instead of simplifying the design.
-- **Round limit:** cold rounds finish without a clean pass.
+- **Scope expansion:** resolving the issue cleanly requires altering unrelated modules or contracts outside the task.
 
 ## Reviewer Instructions
 
@@ -92,7 +92,7 @@ Pass these instructions (together with the cold brief) to every newly spawned re
 
 When the loop ends, report concisely:
 
-- final status (`clean pass` or why the loop stopped) and cold rounds run
+- final status (`clean pass` or why the loop stopped) and cold passes run
 - key fixes applied and latest verification results
 - unresolved blockers or decision conflicts needing user input (if any)
 - deferred non-blocking follow-ups left for a separate pass or human call (if any)

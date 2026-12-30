@@ -29,9 +29,9 @@ Run at most **5** cold-review rounds unless the user specifies another limit.
 
 1. Start a fresh subagent with no parent conversation history using the Reviewer Instructions below and the current cold brief.
 2. Wait for its verdict.
-3. If the initial verdict is `PASS` (zero blocking findings), close the subagent and finish.
+3. If the initial verdict is `PASS` (zero blocking findings), close the subagent, apply any clearly worthwhile in-scope non-blocking fixes (and re-run checks), and finish; start another cold-review round only if those edits are substantive.
 4. Otherwise, enter the Inner Loop with that same subagent.
-5. Once the Inner Loop reaches `PASS`, close the subagent. If any code changed during that round, start the next cold-review round with a new subagent and refreshed cold brief. If no code changed (all blockers were resolved by evidence), finish.
+5. Once the Inner Loop reaches `PASS`, close the subagent. If any substantive code changed during that round, start the next cold-review round with a new subagent and refreshed cold brief. Otherwise (all blockers were resolved by evidence, with at most minor non-blocking cleanups), finish.
 
 ## Inner Loop (Warm Resolution)
 
@@ -41,7 +41,7 @@ Stay with the current reviewer subagent for at most **3** follow-up turns.
    - **Valid finding:** fix the root cause within scope without distorting settled contracts, then re-run relevant deterministic checks.
    - **False premise or misunderstanding:** prepare a concise rebuttal backed by verifiable evidence (file and line, call path, check output, reference doc excerpt, or verbatim user instruction).
    - **Ambiguous requirement, product tradeoff, or design-doc contradiction:** stop the loop and ask the user.
-2. Leave non-blocking notes untouched during the loop unless fixing a blocker naturally resolves them. Keep worthwhile notes for the final report.
+2. Use judgment on non-blocking notes after verifying them: apply clear, in-scope fixes directly, ignore noise, and leave only real tradeoffs or out-of-scope follow-ups for the final report. Do not spend inner-loop turns debating non-blocking notes.
 3. Reply to the same reviewer subagent with a per-item resolution map (what changed and check results, or the evidence for rebuttal) and ask it to inspect the updated files or diff directly.
 4. Repeat until this reviewer returns `PASS`.
 
@@ -100,4 +100,4 @@ When the loop ends, report concisely:
 - final status (`clean pass` or which circuit breaker stopped the loop) and cold-review rounds run
 - key fixes applied and latest verification results
 - unresolved blockers or decision conflicts needing user input (if any)
-- worthwhile non-blocking notes worth considering later (if any)
+- deferred non-blocking notes that need human judgment or belong in a separate follow-up (if any)

@@ -27,10 +27,10 @@ Omit your implementation reasoning, trial-and-error history, self-justifications
 
 A cold reviewer brings fresh eyes without sunk-cost bias, not final authority. It inspects locally with narrower context; you retain ownership of the broader architecture, product intent, and scope.
 
-- **Keep the macro view.** Verify every finding against the actual codebase, tests, and requirements before acting, and weigh it against the overall design and user goal. Do not get pulled into tunneling on local edge cases at the expense of clarity, proportion, or scope.
+- **Keep the macro view.** Verify every finding against the actual codebase, tests, and requirements before acting, and separate factual reproducibility from real-world priority. Weigh each finding against realistic usage scenarios, project contracts, and actual engineering cost—do not get pulled into defending contrived edge cases at the expense of clarity, performance, or scope.
 - **Fix causes at their source.** When a finding is real, trace why the flaw can happen (ownership, state model, invariant, or contract) and resolve the root cause. Avoid stacking local guards, special cases, or compensating patches merely to appease a reviewer.
 - **Pause when fixes grow complex.** If resolving a finding starts adding layers, flags, or convoluted workarounds, stop and invert the question: are you solving or optimizing a problem that does not belong here, or is there a simpler design under which the problem stops existing altogether? When eliminating it requires revisiting an agreed design or widening scope, surface that to the user instead of patching around it.
-- **Verify and rebut with evidence.** Avoid performative agreement. When a finding rests on a false premise or misunderstanding, rebut it concisely with verifiable facts (file and line, call path, check output, spec excerpt, or verbatim constraint). If later cold reviewers keep tripping over the same non-obvious invariant, encode it in code, types, tests, or a brief comment rather than arguing it again.
+- **Verify and rebut with evidence.** Avoid performative agreement. When a finding rests on a false premise, a contrived scenario outside realistic usage, or an intentional contract boundary whose defense is not worth its cost, rebut it concisely with verifiable facts (file and line, call path, check output, spec or contract excerpt, or concrete cost tradeoff). If later cold reviewers keep tripping over the same non-obvious invariant or intentional limit, encode it in code, types, tests, or a brief comment rather than arguing it again.
 - **Use judgment on non-blocking notes.** Verify them like any other signal: apply clear, small, in-scope improvements directly, ignore noise or pure preferences, and hold back only genuine tradeoffs or out-of-scope follow-ups that actually call for a human decision.
 
 ## Review Loop
@@ -62,12 +62,12 @@ Pass these instructions (together with the cold brief) to every newly spawned re
 > **How to review**
 > 1. Inspect the changed code together with surrounding context (callers, types, invariants, tests, and project conventions).
 > 2. If reference design docs or specs are listed in the brief, read them directly as the requirement baseline. Check whether the code faithfully implements them and handles their edge cases. Do not re-litigate settled design choices; flag a design doc only if concrete implementation evidence reveals a technical contradiction or flaw.
-> 3. Substantiate every candidate finding against the real code before reporting it. Trace the actual execution path or contract. Discard unverified speculation.
+> 3. Substantiate every candidate finding against the real code before reporting it. Trace the actual execution path or contract, and check whether it matters in realistic usage rather than only under contrived or adversarial inputs. Discard unverified speculation.
 > 4. Returning `PASS` with zero blocking findings is the ideal outcome when the changes are sound. Do not invent findings to justify the review.
 >
 > **Blocking criteria**
 > Flag an issue as blocking only when it was introduced or exposed by these changes and clearly must be fixed before merging:
-> - Concrete correctness bugs, broken invariants, unhandled failure paths, race conditions, or data loss
+> - Concrete correctness bugs, broken invariants, unhandled failure paths, race conditions, or data loss on realistic usage paths
 > - Unintended breaking changes to existing contracts, callers, or tests
 > - Security or safety vulnerabilities
 > - Clear mismatch with stated requirements or reference specs
@@ -77,7 +77,7 @@ Pass these instructions (together with the cold brief) to every newly spawned re
 > - Pre-existing issues in untouched code
 > - Pure style preferences or issues already enforced by linters, formatters, or typecheckers
 > - Speculative edge cases prevented by actual callers or types
-> - Rigor disproportionate to the codebase or task scope
+> - Technically reproducible but contrived or out-of-contract edge cases outside realistic usage, or rigor disproportionate to the codebase's contracts, performance, and size constraints
 > - Intentional changes aligned with the stated goal or reference doc
 >
 > **Output format**
@@ -86,7 +86,7 @@ Pass these instructions (together with the cold brief) to every newly spawned re
 > - `Non-blocking`: optional brief high-signal notes only (never affects `Verdict`)
 >
 > **Follow-up turns**
-> Inspect the actual updated files or diff yourself before accepting a fix. Judge fixes, design simplifications, and rebuttals strictly on verifiable evidence, and do not downgrade a real blocker merely because the author pushes back confidently.
+> Inspect the actual updated files or diff yourself before accepting a fix. Judge fixes, design simplifications, and rebuttals strictly on verifiable evidence and realistic impact, and do not downgrade a real blocker merely because the author pushes back confidently.
 
 ## Final Report
 

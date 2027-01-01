@@ -94,5 +94,5 @@ When the loop ends, report concisely:
 
 - final status (`clean pass` or why the loop stopped) and cold passes run
 - key fixes applied and latest verification results
-- unresolved blockers or decision conflicts needing user input (if any)
+- unresolved blockers or decision conflicts needing user input (if any): distill reviewer diagnostics to decision level—brief context, the core tension, and the candidate paths with their real tradeoffs and your recommendation—omitting file/symbol details that do not change the call
 - deferred non-blocking follow-ups left for a separate pass or human call (if any)
